@@ -1,0 +1,119 @@
+{
+  "repository_name": "react-live2d-lipsync",
+  "primary_languages": ["TypeScript", "JavaScript"],
+  "frameworks": [
+    "React 18.x",
+    "Next.js 14.x",
+    "PIXI.js 6.x",
+    "pixi-live2d-display 0.4.x",
+    "Rollup 4.x",
+    "TailwindCSS 3.x"
+  ],
+  "architecture_pattern": "Component-Based / Custom Hooks Pattern",
+  "code_quality_score": "6/10",
+  "strengths": [
+    "TypeScript完全対応（strictモード有効）",
+    "豊富なJSDocコメントとProps型定義",
+    "カスタムフック（useLive2DAudio）による関心の分離",
+    "CI/CDパイプライン完備（GitHub Actions）",
+    "充実したREADME・ドキュメント（日本語対応）",
+    "Conventional Commits準拠のコミット履歴",
+    "セマンティックバージョニング実践",
+    "両フォーマット出力（CJS/ESM）対応",
+    "React Strict Mode対応（isMountedパターン）",
+    "SSR対応（dynamic import）"
+  ],
+  "weaknesses": [
+    "テストコードが完全に欠如（*.test.ts無し）",
+    "ESLint設定はあるがカスタムルール無し",
+    "エラーハンドリングがconsole.warn/errorに依存",
+    "Docker/コンテナ化未対応",
+    "package.jsonのauthorフィールドが空",
+    "依存関係のセキュリティ監査設定無し（dependabot等）",
+    "any型の使用箇所あり（Live2DModel: any）",
+    "一部の日英混在（エラーメッセージ）"
+  ],
+  "technical_level": "Mid",
+  "detailed_findings": {
+    "tech_stack": {
+      "languages": {
+        "typescript": "5.x",
+        "javascript": "ES2020"
+      },
+      "core_dependencies": {
+        "react": "^18.0.0 (peer)",
+        "react-dom": "^18.0.0 (peer)",
+        "pixi.js": "^6.5.10",
+        "pixi-live2d-display": "^0.4.0",
+        "next": "14.2.18"
+      },
+      "dev_tools": {
+        "bundler": "rollup 4.x",
+        "typescript": "5.3.x",
+        "eslint": "8.x",
+        "css": "tailwindcss 3.x"
+      }
+    },
+    "code_quality": {
+      "typing": {
+        "strict_mode": true,
+        "declaration_files": true,
+        "any_usage": "一部あり（Live2DModel等）"
+      },
+      "naming_conventions": {
+        "variables": "camelCase ✓",
+        "components": "PascalCase ✓",
+        "files": "PascalCase（コンポーネント）/camelCase（ユーティリティ）"
+      },
+      "documentation": {
+        "jsdoc": "主要コンポーネントに完備",
+        "readme": "詳細（日本語）",
+        "examples": "basic/advanced example提供"
+      },
+      "error_handling": {
+        "try_catch": "適切に使用",
+        "user_feedback": "Loading/Error状態のUI表示あり",
+        "improvement_needed": "エラーログがconsole依存"
+      },
+      "testing": {
+        "unit_tests": "無し",
+        "integration_tests": "無し",
+        "coverage": "0%"
+      }
+    },
+    "architecture": {
+      "pattern": "Functional Component + Custom Hooks",
+      "separation_of_concerns": {
+        "component": "Live2DCharacter.tsx - 表示ロジック",
+        "hook": "useLive2DAudio.ts - オーディオ解析",
+        "utility": "AudioAnalyzer.ts - Web Audio API操作",
+        "types": "types.ts - 型定義"
+      },
+      "modularity": "良好（単一責任原則概ね遵守）",
+      "reusability": "高い（独立したnpmパッケージ）"
+    },
+    "security": {
+      "authentication": "N/A（クライアントライブラリ）",
+      "input_validation": "基本的なnullチェック",
+      "secrets_management": "APIキーはUI入力（localStorage未使用）",
+      "vulnerabilities": "特に検出されず"
+    },
+    "devops": {
+      "ci_cd": {
+        "platform": "GitHub Actions",
+        "workflows": ["auto-release.yml", "deploy-pages.yml"],
+        "features": ["自動バージョンバンプ", "GitHub Pages自動デプロイ"]
+      },
+      "containerization": "無し",
+      "environment_management": ".env.local.example提供",
+      "monitoring": "無し"
+    },
+    "git_practices": {
+      "commit_style": "Conventional Commits",
+      "commit_quality": "良好（feat/fix/chore/build）",
+      "branch_strategy": "mainブランチ中心（feature branch推奨）",
+      "versioning": "セマンティックバージョニング",
+      "documentation": "README.md（詳細）、複数のマークダウンドキュメント"
+    }
+  }
+}
